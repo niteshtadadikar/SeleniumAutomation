@@ -36,7 +36,6 @@ public class InventoryPage {
 		Waits.waitForElementVisible(driver, inventoryCards, 10);
 		List<WebElement> inventoryCardElements = driver.findElements(inventoryCards);
 		for(WebElement inventoryCard: inventoryCardElements) {
-			System.out.println(inventoryCard.findElement(inventoryNames).getText());
 			if(inventoryCard.findElement(inventoryNames).getText().equals(productName)){
 				window.scrollBy(driver, inventoryCard);
 				inventoryCard.findElement(addToCart).click();
