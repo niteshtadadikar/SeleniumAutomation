@@ -12,7 +12,7 @@ import com.projectECOM.utils.window;
 
 public class InventoryPage {
 	
-	WebDriver driver;
+	WebDriver driver = null;
 	
 	public InventoryPage(WebDriver driver) {
 		this.driver = driver;
@@ -112,6 +112,11 @@ public class InventoryPage {
 			productPricesSorted.add(price);
 		}
 		return productPricesSorted;
+	}
+	
+	public void cartLinkClick() {
+		Waits.waitForElementClick(driver, cartPageLink, 10);
+		driver.findElement(cartPageLink).click();
 	}
 
 }
